@@ -214,12 +214,14 @@ def main():
     try:
         sniff(iface=iface, prn=packet_callback, store=False)
     except KeyboardInterrupt:
-        print(f"\n{BOLD}── Session Summary ──────────────────────────{RESET}")
-        print(f"  Total packets captured : {total_packets}")
-        print(f"  Windows analyzed       : {windows_analyzed}")
-        print(f"  Total alerts fired     : {alert_count}")
-        print(f"{GREEN}Detector stopped. Goodbye.{RESET}\n")
-        sys.exit(0)
+        pass
+    finally:
+            print(f"\n{BOLD}── Session Summary ──────────────────────────{RESET}")
+            print(f"  Total packets captured : {total_packets}")
+            print(f"  Windows analyzed       : {windows_analyzed}")
+            print(f"  Total alerts fired     : {alert_count}")
+            print(f"{GREEN}Detector stopped. Goodbye.{RESET}\n")
+            sys.exit(0)
 
 if __name__ == "__main__":
     main()
